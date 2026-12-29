@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School Ready</title>
+<meta name="description" content="A free back-to-school planner for parents in Zambia. Make a list for each child, add your prices and see what to buy first.">
+<meta property="og:title" content="School Ready: back-to-school planner">
+<meta property="og:description" content="Make a list for each child, add your prices and see what to buy first.">
+<meta name="theme-color" content="#4A154B">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234A154B'/%3E%3Cpath d='M4 25L16 6l12 19z' fill='%23FFC53D'/%3E%3Cpath d='M10 25l6-9.5 6 9.5z' fill='%23F2761B'/%3E%3C/svg%3E">
+<style>
+/* Heading font: Gabarito (SIL Open Font License 1.1), cut down to basic letters.
+   If it cannot load, the phone's own font is used. */
+@font-face{font-family:Gab;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+
+:root{
+  --plum:#4A154B;--marigold:#FFC53D;--tangerine:#F2761B;
+  --bg:#FFFBF5;--card:#FFFFFF;--text:#2B142C;--muted:#6A5569;--head:#4A154B;
+  --line:#E9DCE4;--border:#8C7A8B;
+  --teal:#007C78;--on-teal:#FFFFFF;--teal-soft:#E3F3F1;
+  --act:#F2761B;--on-act:#2E0A2F;
+  --t1:#FFE6D3;--t1x:#8A3A00;--t2:#D8F0EE;--t2x:#00514E;--t3:#F1E4F1;--t3x:#5A2A5B;
+  --note:#FFF1CC;--notex:#4A3200;--err:#B3261E;--track:#E9DCE4;--focus:#4A154B;
+  --hfont:Gab,"Trebuchet MS",system-ui,-apple-system,Roboto,sans-serif;
+}
+:root[data-theme=dark]{
+  --bg:#1B0E1C;--card:#2A172B;--text:#FBF0E6;--muted:#CDB8CC;--head:#FFE3B0;
+  --line:#46304A;--border:#9A849A;
+  --teal:#5CD0C8;--on-teal:#06302E;--teal-soft:#153635;
+  --act:#F68A3C;
+  --t1:#4A2510;--t1x:#FFB07A;--t2:#0E3F3D;--t2x:#8FE3DC;--t3:#4B2B4D;--t3x:#E9CBEA;
+  --note:#43330D;--notex:#FFE3A1;--err:#FFB4A9;--track:#46304A;--focus:#FFC53D;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3,.big{font-family:var(--hfont);font-weight:700;line-height:1.15}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1:focus-visible,h2:focus-visible{outline:none}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+main{padding:20px 0 110px;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- Header: the only place with the chitenge pattern ---- */
+.top{color:#fff;background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%235F2A60' stroke-width='3'%3E%3Cpath d='M32 4l28 28-28 28L4 32zM32 18l14 14-14 14-14-14z'/%3E%3Cg fill='%235F2A60' stroke='none'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='64' cy='0' r='6'/%3E%3Ccircle cx='0' cy='64' r='6'/%3E%3Ccircle cx='64' cy='64' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+.top .wrap{padding-top:16px;padding-bottom:16px}
+.top h1{font-size:30px;color:#fff}
+.top p{color:#F6E6F3;margin-top:6px}
+.brand{font:700 18px/1 var(--hfont);color:var(--marigold);margin-bottom:12px}
+.back{background:none;border:0;color:#fff;min-height:44px;padding:0 12px 0 0;margin:-6px 0 2px;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-left:-6px}
+.bar{background:var(--plum);color:#fff}
+.bar.stick{position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:8px;padding-bottom:8px;font-weight:600;font-size:17px}
+.bar .wrap span:last-child{text-align:right}
+.top :focus-visible,.bar :focus-visible{outline-color:var(--marigold)}
+/* The cloth border: it fills with colour as things get ticked */
+.cloth{height:18px;overflow:hidden;background:#3A0F3B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18'%3E%3Cpath d='M0 18L12 0l12 18zM24 18L36 0l12 18z' fill='%236A3A6B'/%3E%3C/svg%3E")}
+.cloth i{display:block;height:18px;background:#0B8F8A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18'%3E%3Cpath d='M0 18L12 0l12 18z' fill='%23FFC53D'/%3E%3Cpath d='M24 18L36 0l12 18z' fill='%23F2761B'/%3E%3Cpath d='M7 18l5-7.5 5 7.5zM31 18l5-7.5 5 7.5z' fill='%234A154B'/%3E%3C/svg%3E");transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Buttons ---- */
+.btn{display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;gap:10px;padding:10px 18px;border-radius:12px;border:2px solid var(--act);background:var(--act);color:var(--on-act);font-weight:700;font-size:19px;text-decoration:none;text-align:center}
+.btn.two{background:transparent;color:var(--text);border-color:var(--border)}
+.btn.warn{background:transparent;color:var(--err);border-color:var(--err)}
+.btn:active,.lvl:active,.kid:active{transform:scale(.985)}
+.stack>*+*{margin-top:12px}
+.txt{background:none;border:0;min-height:44px;padding:0 10px;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Choose a level ---- */
+.ask{font-size:24px;color:var(--head);margin-bottom:14px}
+.lvl{display:flex;width:100%;align-items:center;gap:14px;text-align:left;min-height:68px;padding:0 14px 0 0;margin-bottom:8px;background:var(--card);border:2px solid var(--border);border-radius:14px;overflow:hidden}
+.lvl .pic{flex:0 0 68px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.lvl .ic{width:36px;height:36px}
+.lvl b{display:block;font:700 21px/1.15 var(--hfont)}
+.lvl small{font-size:16px;color:var(--muted)}
+.note{background:var(--note);color:var(--notex);padding:12px 14px;border-radius:10px;font-size:17px;margin:0 0 18px}
+.note{display:flex;gap:12px}.note .ic{margin-top:1px}.note b{display:block}
+.note.after{margin:20px 0 0}
+
+/* ---- Forms ---- */
+label.lab,.lab{display:block;font-weight:700;margin-bottom:6px}
+.hint{color:var(--muted);font-size:16px;margin-top:6px}
+.field{width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--border);border-radius:10px;background:var(--card);font-size:20px}
+.err{color:var(--err);font-weight:600;font-size:16px;margin-top:6px}
+.err:empty{display:none}
+.money{display:flex;align-items:center;border:2px solid var(--border);border-radius:10px;background:var(--card);min-width:0}
+.money span{padding-left:12px;font-weight:700;color:var(--muted)}
+.money input{flex:1;min-width:0;width:100%;border:0;background:none;min-height:46px;padding:0 10px 0 6px;font-size:18px;font-weight:600}
+.money input:focus-visible{outline:none}
+.money:focus-within{outline:3px solid var(--focus);outline-offset:1px}
+.money.bad{border-color:var(--err)}
+.money.xl input{min-height:62px;font:700 30px/1 var(--hfont)}
+.money.xl span{font:700 30px/1 var(--hfont)}
+::placeholder{color:var(--muted);opacity:1;font-weight:400}
+
+/* ---- Children ---- */
+.kid{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:14px 16px 16px;margin-bottom:12px}
+.kid b{font:700 24px/1.15 var(--hfont);color:var(--head);display:block}
+.kid .row{display:flex;justify-content:space-between;gap:12px;font-size:17px;margin-top:10px}
+.kid .row span:last-child{text-align:right;font-weight:700}
+.kid .who{display:flex;gap:14px;align-items:center}.kid .pic{width:50px;height:50px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center}.kid .pic .ic{width:30px;height:30px}
+.kid small{font-size:16px;color:var(--muted)}
+.prog{display:block;height:14px;border-radius:7px;background:var(--track);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--teal);border-radius:7px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.sum{padding:14px 0 18px}
+.sum .big{font-size:34px;color:var(--head)}
+
+/* ---- Checklist ---- */
+.cat{margin-top:26px}
+.cat h2{font-size:23px;color:var(--head);display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:3px solid var(--head)}
+.cat h2 span{margin-left:auto;font:600 16px/1 system-ui,Roboto,sans-serif;color:var(--muted);white-space:nowrap}
+.it{padding:12px 0 14px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.nm{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600;font-size:19px;line-height:1.3;margin-bottom:9px}
+.tag{flex:none;font-size:15px;font-weight:700;line-height:1;padding:6px 9px;border-radius:6px;white-space:nowrap}
+.g1{background:var(--t1);color:var(--t1x)}.g2{background:var(--t2);color:var(--t2x)}.g3{background:var(--t3);color:var(--t3x)}
+.ct{display:flex;gap:8px;align-items:stretch}
+.ct .money{flex:1 1 90px}
+.tick{flex:none;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 12px 0 10px;border:2px solid var(--border);border-radius:10px;background:var(--card);font-weight:600;font-size:17px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.tick input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--border);border-radius:5px;flex:none;position:relative;cursor:pointer}
+.tick input:checked{background:var(--on-teal);border-color:var(--on-teal)}
+.tick input:checked::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--teal);border-width:0 3.5px 3.5px 0;transform:rotate(45deg);animation:pop .3s cubic-bezier(.2,1.8,.4,1)}
+.tick.on{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.tick input:focus-visible{outline:none}
+.tick:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.tick.sq{padding:0 8px;min-width:48px;justify-content:center;border-color:transparent;background:none}.tick.sq input{width:30px;height:30px}.tick.sq input:checked{background:var(--teal);border-color:var(--teal)}.tick.sq input:checked::after{left:8px;top:2px;width:8px;height:15px;border-color:var(--on-teal)}
+@keyframes pop{0%{transform:rotate(45deg) scale(.2)}100%{transform:rotate(45deg) scale(1)}}
+.ct .txt{flex:none;padding:0 6px}
+.done .nm>span:first-child{color:var(--muted)}
+.add{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;width:100%;min-height:48px;border:2px dashed var(--border);border-radius:10px;background:none;font-weight:700;color:var(--teal)}
+.form{background:var(--card);border:2px solid var(--head);border-radius:12px;padding:16px;margin:12px 0;scroll-margin-top:90px}
+.form .part{margin-bottom:16px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{line-height:1.25;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px 0 11px;border:2px solid var(--border);border-radius:10px;font-weight:600;font-size:17px;cursor:pointer;background:var(--card);max-width:100%}
+.pick input{width:20px;height:20px;accent-color:var(--teal);margin:0;flex:none}
+.pick label.on{border-color:var(--teal);background:var(--teal-soft)}
+.pick label:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.pick input:focus-visible{outline:none}
+.pair{display:flex;gap:10px}.pair .btn{flex:1}
+.party{display:flex;gap:12px;align-items:center;background:var(--teal);color:var(--on-teal);border-radius:12px;padding:16px;margin-bottom:18px;font:700 22px/1.25 var(--hfont);animation:rise .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rise{from{transform:scale(.92);opacity:0}}
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* ---- Money ---- */
+.verdict{border-radius:12px;padding:16px;margin:16px 0}
+.verdict .big{font-size:27px}
+.verdict p+p{margin-top:6px}
+.verdict .big{display:flex;gap:10px}.verdict .ic{width:28px;height:28px;margin-top:1px}
+.v-short{background:var(--t1);color:var(--t1x)}.v-ok{background:var(--t2);color:var(--t2x)}.v-ask{background:var(--t3);color:var(--t3x)}
+.sums{width:100%;border-collapse:collapse;margin-top:6px}
+.sums td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sums td+td{text-align:right;font-weight:700;padding-left:12px;white-space:nowrap}
+.sums tr.tot td{border-bottom:3px solid var(--head);font-weight:700;font-size:20px}
+.sums small{display:block;color:var(--muted);font-size:16px;font-weight:400}
+.sec{font-size:24px;color:var(--head);margin:32px 0 6px}
+.part{color:var(--teal);font-weight:700;font-size:16px;margin-top:8px}.part:empty{display:none}
+.form .part{color:inherit;font-weight:inherit;font-size:inherit;margin-top:0}
+.buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.buy .what{flex:1;min-width:0}
+.buy .what b{font-weight:600;font-size:18px;display:block;line-height:1.3}
+.buy small{font-size:16px;color:var(--muted);display:block}
+.buy small.yes{color:var(--teal);font-weight:700}
+.buy .side{display:flex;flex-direction:column;align-items:flex-end;flex:none}.buy .side b{white-space:nowrap}.buy .side .txt{padding:0 0 0 12px}
+.buy .mini{flex:1 0 100%;min-height:46px;border:2px solid var(--teal);border-radius:10px;background:none;color:var(--teal);font-weight:700}
+.buy small.owe{font-weight:700;color:var(--text)}
+.plan{border:3px solid var(--marigold);border-radius:12px;padding:16px;margin:16px 0;background:var(--card)}
+.plan h2{font-size:23px;color:var(--head);margin-bottom:8px}.plan p+p,.plan ul+p{margin-top:10px}
+.plan li{padding:10px 0;border-bottom:1px solid var(--line)}.plan li b{display:block}
+.plan .btn{margin-top:12px}
+.more{margin-top:4px}.more .pair{align-items:stretch}.more .money{flex:1}.more .btn{width:auto;flex:none;min-height:50px}
+.opt{display:block}.pick .money input{width:100%;height:auto}.pick.col{flex-direction:column}.pick.col label{width:100%}
+.grp{display:inline-block;margin:18px 0 4px}
+
+/* ---- Share ---- */
+textarea.field{font-size:17px;line-height:1.4;min-height:230px;resize:vertical;display:block}
+
+/* ---- Tabs, message, question box ---- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:flex;padding:0}
+.tabs button{flex:1;min-height:64px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:16px;color:var(--muted);border-top:4px solid transparent;margin-top:-2px}
+.tabs button[aria-current]{color:var(--head);border-top-color:var(--act)}
+
+.tabs :focus-visible{outline-offset:-4px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:8;max-width:588px;margin:0 auto;background:var(--text);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;font-weight:600;box-shadow:0 6px 24px rgba(30,5,30,.35)}
+.toast button{background:none;border:0;min-height:44px;padding:0 12px;font-weight:700;color:var(--bg);text-decoration:underline;text-underline-offset:3px;flex:none}
+.toast[hidden]{display:none}
+dialog{border:0;border-radius:16px;padding:22px 20px;width:calc(100% - 32px);max-width:420px;background:var(--card);color:var(--text)}
+dialog::backdrop{background:rgba(25,5,26,.65)}
+dialog h2{font-size:25px;color:var(--head);margin-bottom:8px}
+dialog .stack{margin-top:20px}
+
+@media (max-width:374px){.tick{padding:0 9px 0 8px;gap:7px}.ct{gap:6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.tabs,.toast,.foot,.add,.ct .txt,.back{display:none!important}.bar.stick{position:static}main{padding-bottom:0}.it{break-inside:avoid}}
+</style>
+</head>
+<body>
+<!-- Icons: Lucide (lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and Contributors -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></symbol><symbol id="backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></symbol><symbol id="book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol><symbol id="luggage" viewBox="0 0 24 24"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol><symbol id="graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="list-checks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol><symbol id="chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/></symbol><symbol id="pencil-ruler" viewBox="0 0 24 24"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/></symbol><symbol id="palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="shower-head" viewBox="0 0 24 24"><path d="m4 4 2.5 2.5"/><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"/><path d="M15 5 5 15"/><path d="M14 17v.01"/><path d="M10 16v.01"/><path d="M13 13v.01"/><path d="M16 10v.01"/><path d="M11 20v.01"/><path d="M17 14v.01"/><path d="M20 11v.01"/></symbol><symbol id="bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol><symbol id="laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol><symbol id="user-pen" viewBox="0 0 24 24"><path d="M11.5 15H7a4 4 0 0 0-4 4v2"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="7" r="4"/></symbol><symbol id="party-popper" viewBox="0 0 24 24"><path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/></symbol><symbol id="school" viewBox="0 0 24 24"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 4.933V21"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 4.933V21"/><circle cx="12" cy="9" r="2"/></symbol><symbol id="triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="shopping-basket" viewBox="0 0 24 24"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></symbol><symbol id="banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol></svg>
+<div id="app"><noscript><div class="wrap" style="padding:24px 16px"><h1>School Ready</h1><p>This page needs JavaScript. Please open the link in Chrome, or turn JavaScript on in your browser settings.</p></div></noscript></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+
+<script>
+(function(){
+"use strict";
+/* =====================================================================
+   THE LISTS. To change the starting items, edit only this part.
+   Each item is "Name|1", "Name|2" or "Name|3":
+   1 = Day one    2 = Can wait    3 = Nice to have
+   ===================================================================== */
+var LEVELS = /*LISTS-START*/[
+  {"id":"pre","name":"Preschool","sub":"Early childhood","full":"Preschool and early childhood","cats":[
+    ["Papers and money",["School fees or proof of payment|1","Copy of birth certificate|1","Under-five card (vaccination record)|1","Emergency contacts and pick-up person|1","Note on allergies or medical needs|1"]],
+    ["Clothing",["Uniform or play clothes|1","Comfortable closed shoes|1","Spare change of clothes|1","Jersey|2","Rain jacket or umbrella|2"]],
+    ["Bag and food",["Small backpack|1","Lunchbox|1","Water bottle|1","Snack money or packed snack|1"]],
+    ["Care and learning",["Tissues and wet wipes|1","Nappies, if still needed|1","Name labels on everything|2","Crayons and colouring book|2","Apron for painting|3"]]
+  ]},
+  {"id":"pri","name":"Primary school","sub":"Lower and upper grades","full":"Primary school","cats":[
+    ["Papers and money",["School fees or PTA dues|1","Admission letter or last report|1","Emergency contacts|1","Transport money or arrangement|1"]],
+    ["Uniform",["Shirts or dresses|1","Shorts, trousers or skirts|1","School shoes|1","Socks|1","Jersey|2","PE kit and trainers|2","Rain jacket or umbrella|2"]],
+    ["Stationery",["School bag|1","Exercise books|1","Pencils, eraser and sharpener|1","Blue pens|1","Ruler|1","Crayons or coloured pencils|2","Mathematical set (upper grades)|2","Book covers and name labels|2","Dictionary|3"]],
+    ["Food and hygiene",["Lunchbox or lunch money|1","Water bottle|1","Handkerchief or tissues|2"]]
+  ]},
+  {"id":"day","name":"Secondary, day scholar","sub":"Goes home every day","full":"Secondary school, day scholar","cats":[
+    ["Papers and money",["School fees|1","Results and acceptance letter (new pupils)|1","Copy of birth certificate or NRC|1","Transport money|1"]],
+    ["Uniform",["Shirts or blouses|1","Trousers or skirts|1","School shoes and socks|1","Tie and badge, if required|1","Jersey or blazer|2","PE kit and trainers|2","Rain jacket or umbrella|2"]],
+    ["Study",["School bag|1","Exercise books for each subject|1","Pens and pencils|1","Mathematical set|1","Scientific calculator|1","Graph book|2","Textbooks on the school list|2","Dictionary|3","Atlas|3"]],
+    ["Daily needs",["Lunch money or lunchbox|1","Water bottle|1","Sanitary pads, if needed|1","Deodorant|2"]]
+  ]},
+  {"id":"brd","name":"Secondary, boarder","sub":"Lives at school in term time","full":"Secondary school, boarder","cats":[
+    ["Papers and money",["School and boarding fees|1","Acceptance letter and results|1","Medical form or records|1","Personal medicines with instructions|1","Pocket money|1","Fare home at end of term|2"]],
+    ["Clothing",["Full uniform|1","School shoes and socks|1","Casual clothes|1","Sleepwear|1","Underwear|1","Jersey or warm jacket|1","Sandals for bathing|1","PE kit|2"]],
+    ["Bedding and storage",["Trunk and padlock|1","Blanket|1","Bed sheets|1","Pillow and case|1","Mosquito net|1"]],
+    ["Toiletries and laundry",["Soap, toothbrush and toothpaste|1","Towel|1","Sanitary pads, if needed|1","Lotion|1","Bucket and washing powder|1","Plate, cup and spoon|1","Shoe polish and brush|2","Iron, if allowed|3"]],
+    ["Study",["Exercise books, pens and mathematical set|1","Scientific calculator|1","Torch or rechargeable lamp|2"]]
+  ]},
+  {"id":"uni","name":"University or college","sub":"First year","full":"First year at university or college","cats":[
+    ["Documents",["Acceptance letter|1","NRC and copies|1","Grade 12 results or certificate|1","Passport photos|1","Proof of fee payment or loan papers|1","Accommodation confirmation|1","Medical report, if asked for|1"]],
+    ["Money",["Registration and tuition fees|1","Accommodation money|1","Food and transport for the first month|1","Bank or mobile money account|1","Emergency money|2"]],
+    ["Room",["Bedding and blanket|1","Mosquito net|1","Towel and toiletries|1","Bucket and washing powder|1","Plate, cup and cutlery|1","Padlock|1","Extension cable|2","Small cooking appliance, if allowed|3"]],
+    ["Study and daily life",["Phone and charger|1","Notebooks and pens|1","Bag|1","Scientific calculator, if the course needs it|2","Laptop|2","Flash drive|3","Power bank|2","Clothes for lectures and weekends|1"]]
+  ]}
+]/*LISTS-END*/;
+/* The printable lists. Put this file next to the app when you upload it. */
+var PDF_FILE = "school-ready-lists.pdf";
+/* ===================================================================== */
+
+var KEY = "schoolready.v1";
+var TAGS = {1:"Day one", 2:"Can wait", 3:"Nice to have"};
+var MAX = 999999999; /* K9,999,999.99 in ngwee */
+var app = document.getElementById("app"), toastEl = document.getElementById("toast"), dlg = document.getElementById("dlg");
+var state, saveOk = true;
+var route = "", ui = {form:null, all:false, pay:0, more:false, noSplit:false, who:"all", what:"day", budget:false}, toastTimer = 0;
+
+/* ---------- Saving on this device ---------- */
+function fresh(){ return {v:1, next:1, budget:"", theme:"", kids:[]}; }
+function str(x, n){ return typeof x === "string" ? x.slice(0, n) : ""; }
+function levelOf(id){ for (var i=0;i<LEVELS.length;i++) if (LEVELS[i].id===id) return LEVELS[i]; return null; }
+function whole(x){ return typeof x === "number" && isFinite(x) && x >= 0 && x <= MAX ? Math.floor(x) : null; }
+/* Never trust saved data: keep only what has the right shape. */
+function clean(d){
+  var s = fresh();
+  if (!d || typeof d !== "object") return s;
+  s.budget = str(d.budget, 30);
+  s.theme = d.theme === "dark" || d.theme === "light" ? d.theme : "";
+  (Array.isArray(d.kids) ? d.kids : []).forEach(function(k){
+    if (!k || !levelOf(k.level) || !Array.isArray(k.cats)) return;
+    var kid = {id:s.next++, name:str(k.name,40) || "My child", level:k.level, cats:[]};
+    k.cats.forEach(function(c){
+      if (!c || !Array.isArray(c.items)) return;
+      var cat = {name:str(c.name,60), items:[]};
+      c.items.forEach(function(t){
+        if (!t || !str(t.n,80)) return;
+        cat.items.push({id:s.next++, n:str(t.n,80), t:TAGS[t.t] ? +t.t : 1, p:str(t.p,30), h:!!t.h, pd:whole(t.pd) || 0, nw:whole(t.nw)});
+      });
+      kid.cats.push(cat);
+    });
+    /* keep the old number, so a reload lands on the same screen */
+    if (typeof k.id === "number" && !s.kids.some(function(o){return o.id===k.id;})) kid.id = k.id;
+    s.kids.push(kid);
+  });
+  if (typeof d.next === "number" && d.next > s.next && d.next < 1e12) s.next = d.next;
+  s.kids.forEach(function(k){ if (k.id >= s.next) s.next = k.id + 1; });
+  return s;
+}
+function load(){
+  try { return clean(JSON.parse(localStorage.getItem(KEY) || "null")); }
+  catch(e){ return fresh(); }
+}
+function save(){
+  var was = saveOk;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); saveOk = true; }
+  catch(e){ saveOk = false; }
+  if (was !== saveOk) { var b = document.getElementById("nosave"); if (b) b.innerHTML = noSave(); }
+}
+function noSave(){
+  return saveOk ? "" : '<div class="note">' + ic("triangle-alert") + '<span><b>This phone is not saving your lists.</b>Keep this page open. Go to Share and copy your list before you close it.</span></div>';
+}
+
+/* ---------- Money. All sums use whole ngwee, so there are no rounding mistakes ---------- */
+/* Returns {ok, v} for a good price, {empty} for no price, {bad:"message"} for a strange one. */
+function price(raw){
+  var s = String(raw == null ? "" : raw).trim().toLowerCase();
+  if (!s) return {empty:true};
+  var bad = {bad:"Use numbers only, like 150 or 75.50"};
+  if (/^[-\u2212]/.test(s)) return {bad:"A price can't be less than 0"};
+  s = s.replace(/^(zmw|zk|k)\s*/, "").replace(/\s*(kwacha|zmw)$/, "").trim();
+  var times = 1;
+  if (/\dk$/.test(s)) { times = 1000; s = s.slice(0, -1); }       /* 2k = 2,000 */
+  if (/^\d{1,3}([ ,\u00a0]\d{3})+(\.\d{1,2})?$/.test(s)) s = s.replace(/[ ,\u00a0]/g, "");  /* 1,200 */
+  else if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(",", ".");      /* 75,50 */
+  if (!/^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(s)) return bad;
+  var v = Math.round(parseFloat(s) * 100) * times;
+  if (!isFinite(v)) return bad;
+  if (v > MAX) return {bad:"That number is too big"};
+  return {ok:true, v:v};
+}
+function num(v){
+  var a = Math.abs(v), k = Math.floor(a/100), n = a % 100;
+  return String(k).replace(/\B(?=(\d{3})+$)/g, ",") + (n ? "." + (n<10?"0":"") + n : "");
+}
+function K(v){ return (v < 0 ? "\u2212" : "") + "K" + num(v); }
+
+function each(kid, fn){ kid.cats.forEach(function(c,ci){ c.items.forEach(function(t,ti){ fn(t,c,ci,ti); }); }); }
+/* Each item can be paid in parts:
+   pd = paid so far.  nw = how much the parent chose to pay now (null = the app decides, 0 = leave for later). */
+function due(t){ var p = price(t.p); return p.ok ? Math.max(0, p.v - t.pd) : 0; }
+function sum(kids){
+  var r = {total:0, have:0, need:0, spent:0, blank:0, priced:0, day:0};
+  kids.forEach(function(k){ each(k, function(t){
+    var p = price(t.p); r.total++;
+    if (t.h) { r.have++; r.spent += p.ok ? p.v : t.pd; return; }
+    r.spent += t.pd;
+    if (p.ok) { r.need += due(t); r.priced++; } else { r.blank++; if (t.t === 1) r.day++; }
+  }); });
+  r.pct = r.total ? Math.round(r.have / r.total * 100) : 0;
+  if (r.pct === 100 && r.have < r.total) r.pct = 99;
+  r.all = r.total > 0 && r.have === r.total;
+  return r;
+}
+function add(a){ return a.reduce(function(n, x){ return n + x.due; }, 0); }
+function floorK(v){ return Math.floor(v / 100) * 100; }
+/* The money plan.
+   1. The parent's own choices come first.
+   2. What is left goes down the list: Day one, Can wait, Nice to have. Fees and papers lead each group.
+   3. If the other Day one items do not all fit, look for big things that could be paid in parts:
+      money - all the other Day one items = what is left for the big things.
+   Every number comes from the parent's prices. There is no fixed percentage. */
+function plan(){
+  var rows = [], b = price(state.budget), out = {rows:rows, card:null, dayOk:false};
+  state.kids.forEach(function(k,ki){ each(k, function(t,c,ci,ti){
+    var p = price(t.p); if (t.h) return;
+    rows.push({k:k, t:t, p:p, due:due(t), mine:p.ok && t.nw !== null, st:"", amt:0, s:[p.ok && t.nw === 0 ? 1 : 0, t.t, p.ok ? 0 : 1, ci, ki, ti]});
+  }); });
+  rows.sort(function(x,y){ for (var i=0;i<6;i++) if (x.s[i]!==y.s[i]) return x.s[i]-y.s[i]; return 0; });
+  rows.forEach(function(x){ if (x.mine && x.t.nw === 0) x.st = "later"; });
+  if (!b.ok) { rows.forEach(function(x){ if (x.mine && x.t.nw && x.t.nw < x.due) { x.st = "part"; x.amt = x.t.nw; } }); return out; }
+  var left = b.v - sum(state.kids).spent, badDay = false;
+  rows.forEach(function(x){
+    if (!x.mine || x.st) return;
+    var want = Math.min(x.t.nw, x.due);
+    x.amt = want;
+    if (want <= left) { x.st = want < x.due ? "part" : "yes"; left -= want; }
+    else { x.st = "no"; if (x.t.t === 1) badDay = true; }
+  });
+  var day = rows.filter(function(x){ return x.p.ok && !x.mine && x.t.t === 1; }), D = add(day), A = left, stop = 0;
+  rows.forEach(function(x){
+    if (!x.p.ok || x.mine) return;
+    if (!x.due) x.st = "yes";
+    else if (stop && x.t.t > stop) x.st = "wait";
+    else if (x.due <= left) { x.st = "yes"; x.amt = x.due; left -= x.due; }
+    else { x.st = "no"; if (!stop) stop = x.t.t; }
+  });
+  out.dayOk = !badDay && D <= A && rows.some(function(x){ return x.t.t === 1 && x.p.ok; });
+  if (D > A) out.card = split(day, D, A) || {kind:"cut", short:D - Math.max(0, A), D:D};
+  else if (!badDay) {
+    /* Day one is covered. If something is still owed, offer the money that is free. */
+    var free = floorK(A - D), owe = rows.filter(function(x){ return x.mine && x.t.t === 1 && x.due > x.amt && x.st !== "no"; }).sort(function(x,y){ return (y.due - y.amt) - (x.due - x.amt); })[0];
+    if (owe && free >= 1000) out.card = {kind:"free", free:free, x:owe, amt:Math.min(free, owe.due - owe.amt)};
+  }
+  return out;
+}
+function split(day, D, A){
+  if (A <= 0) return null;
+  var big = [], rest = D, c = day.slice().sort(function(x,y){ return y.due - x.due; }), i;
+  for (i = 0; i < c.length; i++) {
+    if (rest <= A && c[i].due * 2 < c[0].due) break;   /* two similar big things, like fees for two children, share */
+    if (c[i].due * 7 < D) return null;                 /* too small to be worth paying in parts */
+    big.push(c[i]); rest -= c[i].due;
+  }
+  var pot = A - rest, total = add(big), used = 0;
+  if (pot * 10 < total) return null;                   /* under a tenth of the price is no real part payment */
+  big.forEach(function(x, n){                      /* two big things share by size */
+    var v = big.length === 1 ? pot : n < big.length - 1 ? Math.floor(pot * x.due / total / 1000) * 1000 : pot - used;
+    x.now = Math.min(floorK(v), x.due); used += x.now;
+  });
+  return {kind:"split", big:big, rest:rest, others:day.length - big.length};
+}
+
+/* ---------- Small helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function plural(n, one, many){ return n + " " + (n === 1 ? one : many); }
+function kidById(id){ return state.kids.filter(function(k){ return k.id === +id; })[0]; }
+function find(kid, iid){ var r = null; each(kid, function(t,c,ci,ti){ if (t.id === +iid) r = {t:t,c:c,i:ti}; }); return r; }
+function $(id){ return document.getElementById(id); }
+
+function applyTheme(){
+  var dark = state.theme ? state.theme === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  return dark;
+}
+function isDark(){ return document.documentElement.getAttribute("data-theme") === "dark"; }
+
+function toast(msg, label, fn){
+  clearTimeout(toastTimer);
+  toastEl.innerHTML = "<span>" + esc(msg) + "</span>" + (label ? "<button type=button>" + esc(label) + "</button>" : "");
+  toastEl.hidden = false;
+  if (label) toastEl.querySelector("button").onclick = function(){ hideToast(); fn(); };
+  toastTimer = setTimeout(hideToast, label ? 8000 : 4000);
+}
+function hideToast(){ clearTimeout(toastTimer); toastEl.hidden = true; }
+
+function ask(title, text, yes, no, fn){
+  dlg.innerHTML = '<h2 id="dlgT">' + esc(title) + '</h2><p>' + esc(text) + '</p><div class="stack"><button type="button" class="btn" id="dNo">' + esc(no) + '</button><button type="button" class="btn warn" id="dYes">' + esc(yes) + '</button></div>';
+  function shut(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  $("dNo").onclick = shut;
+  $("dYes").onclick = function(){ shut(); fn(); };
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  $("dNo").focus();
+}
+
+/* ---------- Pictures ---------- */
+function ic(n){ return '<svg class="ic" aria-hidden="true"><use href="#' + n + '"/></svg>'; }
+/* level: [icon, tile colour, icon colour] */
+var PIC = {pre:["blocks","#F2761B","#2E0A2F"], pri:["backpack","#007C78","#FFFFFF"], day:["book-open","#FFC53D","#4A154B"], brd:["luggage","#4A154B","#FFC53D"], uni:["graduation-cap","#F2761B","#2E0A2F"]};
+function pic(id){ var p = PIC[id]; return '<span class="pic" style="background:' + p[1] + ';color:' + p[2] + '">' + ic(p[0]) + '</span>'; }
+/* One icon for each group of items. A group that is not here gets the list icon. */
+var CATS = {"Papers and money":"file-text","Documents":"file-text","Money":"banknote","Clothing":"shirt","Uniform":"shirt","Bag and food":"utensils","Food and hygiene":"utensils","Care and learning":"palette","Stationery":"pencil-ruler","Study":"pencil-ruler","Daily needs":"sun","Bedding and storage":"bed","Room":"bed","Toiletries and laundry":"shower-head","Study and daily life":"laptop"};
+
+/* ---------- Page parts ---------- */
+function top(o){
+  return '<header><div class="top"><div class="wrap">' +
+    (o.back ? '<button type="button" class="back" data-a="go" data-to="' + o.back + '">' + ic("chevron-left") + esc(o.backText || "Back") + '</button>' : '<div class="brand">School Ready</div>') +
+    '<h1 tabindex="-1" id="h">' + esc(o.title) + '</h1>' + (o.text ? '<p>' + esc(o.text) + '</p>' : '') + '</div></div>' +
+    (o.bar ? '' : '<div class="cloth" aria-hidden="true"><i style="width:100%"></i></div>') + '</header>' + (o.bar || '');
+}
+function cloth(s, stick, right){
+  return '<div class="bar' + (stick ? ' stick' : '') + '"><div class="wrap"><span id="bL">' + s.have + ' of ' + s.total + ' ready</span><span id="bR">' + esc(right) + '</span></div>' +
+    '<div class="cloth" role="progressbar" aria-label="Things you have" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + s.pct + '" id="bP"><i style="width:' + s.pct + '%"></i></div></div>';
+}
+function tabs(on){
+  return '<nav class="tabs" aria-label="Main"><div class="wrap">' + [["home","Lists","list-checks"],["money","Money","wallet"],["share","Share","share-2"]].map(function(t){
+    return '<button type="button" data-a="go" data-to="/' + t[0] + '"' + (on === t[0] ? ' aria-current="page"' : '') + ' >' + ic(t[2]) + t[1] + '</button>'; }).join("") + '</div></nav>';
+}
+function page(head, body, tab){ return head + '<main><div class="wrap"><div id="nosave">' + noSave() + '</div>' + body + '</div></main>' + (tab ? tabs(tab) : ''); }
+function needText(s){ return s.all ? "All done" : s.priced || !s.blank ? "Still need " + K(s.need) : "No prices yet"; }
+var SCHOOL_NOTE = '<svg class="ic" aria-hidden="true"><use href="#school"/></svg><span><b>Your school\u2019s own list comes first.</b>';
+
+/* ---------- Screens ---------- */
+function vStart(){
+  var first = !state.kids.length;
+  return page(top(first ? {title:"Get ready for school", text:"Choose a level. We give you a list. You tick what you have."} : {title:"Add a child", back:"/home", backText:"All lists"}),
+    '<h2 class="ask">' + (first ? "Which level is your child in?" : "Which level?") + '</h2>' +
+    LEVELS.map(function(l){ return '<button type="button" class="lvl" data-a="go" data-to="/new/' + l.id + '">' + pic(l.id) + '<span><b>' + esc(l.name) + '</b><small>' + esc(l.sub) + '</small></span></button>'; }).join("") +
+    '<p class="note after">' + SCHOOL_NOTE + 'This app helps you plan. If the school asks for something different, follow the school.</span></p>');
+}
+function vNew(l){
+  return page(top({title:l.name, back:"/add", backText:"Change level"}),
+    '<form data-f="new" data-l="' + l.id + '" class="stack" autocomplete="off"><div><label class="lab" for="nm">What is the child\u2019s name?</label><input class="field" id="nm" maxlength="40" autocapitalize="words" autocomplete="off" enterkeyhint="done"><p class="hint">Names stay on this phone. You can leave this empty.</p></div><button class="btn">Make the list</button></form>');
+}
+function vHome(){
+  var s = sum(state.kids), n = state.kids.length;
+  return page(top({title:n > 1 ? "Your children" : "Your list", bar:cloth(s, false, "")}),
+    (n > 1 || s.need ? '<div class="sum"><p>' + (n > 1 ? "Still needed for all children" : "Still needed") + '</p><p class="big">' + K(s.need) + '</p>' + blankLine(s) + '</div>' : '<p style="margin-bottom:14px">Tap a name to open the list.</p>') +
+    state.kids.map(function(k){ var c = sum([k]);
+      return '<button type="button" class="kid" data-a="go" data-to="/child/' + k.id + '"><span class="who">' + pic(k.level) + '<span><b>' + esc(k.name) + '</b><small>' + esc(levelOf(k.level).name) + '</small></span></span><span class="prog" aria-hidden="true"><i style="width:' + c.pct + '%"></i></span><span class="row"><span>' + (c.total ? c.have + ' of ' + c.total + ' ready' : 'Empty list') + '</span><span>' + needText(c) + '</span></span></button>'; }).join("") +
+    '<button type="button" class="btn two" data-a="go" data-to="/add">' + ic("user-plus") + 'Add another child</button>' +
+    '<div class="foot stack"><button type="button" class="btn two" data-a="theme">' + (isDark() ? ic("sun") + "Use light colours" : ic("moon") + "Use dark colours") + '</button><button type="button" class="btn warn" data-a="reset">' + ic("trash-2") + 'Delete everything and start again</button></div>', "home");
+}
+function blankLine(s){ return s.blank ? '<p class="hint">' + plural(s.blank, "item has", "items have") + ' no price yet, so you may need more. Things that cost nothing can stay empty.</p>' : ''; }
+
+function partText(t){ return !t.h && t.pd && price(t.p).ok ? 'Paid ' + K(t.pd) + '. Still to pay ' + K(due(t)) : !t.h && t.pd ? 'Paid ' + K(t.pd) + ' so far' : ''; }
+function vItem(k, t){
+  var p = price(t.p), e = "e" + t.id;
+  if (ui.form && ui.form.item === t.id) return itemForm(k, null, t);
+  return '<li class="it' + (t.h ? ' done' : '') + '" id="i' + t.id + '"><div class="nm"><span>' + esc(t.n) + '</span><span class="tag g' + t.t + '">' + TAGS[t.t] + '</span></div><div class="ct">' +
+    '<label class="tick' + (t.h ? ' on' : '') + '"><input type="checkbox" data-c="tick" data-i="' + t.id + '"' + (t.h ? ' checked' : '') + ' aria-label="I have it: ' + esc(t.n) + '"><span aria-hidden="true">I have it</span></label>' +
+    '<label class="money' + (p.bad ? ' bad' : '') + '"><span aria-hidden="true">K</span><input data-p="' + t.id + '" type="text" inputmode="decimal" enterkeyhint="next" maxlength="20" autocomplete="off" placeholder="Price" value="' + esc(t.p) + '" aria-label="Price in kwacha: ' + esc(t.n) + '" aria-describedby="' + e + '"' + (p.bad ? ' aria-invalid="true"' : '') + '></label>' +
+    '<button type="button" class="txt" data-a="edit" data-i="' + t.id + '" aria-label="Edit ' + esc(t.n) + '">Edit</button></div><p class="err" id="' + e + '">' + (p.bad || "") + '</p><p class="part" id="q' + t.id + '">' + partText(t) + '</p></li>';
+}
+function itemForm(k, ci, t){
+  var tag = t ? t.t : 1;
+  return '<' + (t ? 'li' : 'div') + ' class="form" id="form"><form data-f="item" autocomplete="off"' + (t ? ' data-i="' + t.id + '"' : ' data-ci="' + ci + '"') + '>' +
+    '<div class="part"><label class="lab" for="fn">What is it?</label><input class="field" id="fn" maxlength="80" value="' + (t ? esc(t.n) : '') + '" aria-describedby="fe"><p class="err" id="fe"></p></div>' +
+    '<div class="part" role="radiogroup" aria-labelledby="ft"><div class="lab" id="ft">When do you need it?</div><div class="pick">' + [1,2,3].map(function(n){ return '<label' + (n === tag ? ' class="on"' : '') + '><input type="radio" name="tag" value="' + n + '"' + (n === tag ? ' checked' : '') + '>' + TAGS[n] + '</label>'; }).join("") + '</div></div>' +
+    (t ? '' : '<div class="part"><label class="lab" for="fp">Price, if you know it</label><div class="money"><span aria-hidden="true">K</span><input id="fp" type="text" inputmode="decimal" maxlength="20" aria-describedby="fpe"></div><p class="err" id="fpe"></p></div>') +
+    '<div class="pair"><button type="button" class="btn two" data-a="cancel">Cancel</button><button class="btn">' + (t ? 'Save' : 'Add') + '</button></div>' +
+    (t ? '<button type="button" class="btn warn" style="margin-top:12px" data-a="drop" data-i="' + t.id + '">' + ic("trash-2") + 'Remove this item</button>' : '') + '</form></' + (t ? 'li' : 'div') + '>';
+}
+function party(k, s){ return s.all ? '<div class="party">' + ic("party-popper") + '<span>' + esc(k.name) + ' is ready for school!</span></div>' : ''; }
+function vChild(k){
+  var s = sum([k]);
+  return page(top({title:k.name, text:levelOf(k.level).name, back:"/home", backText:"All lists", bar:cloth(s, true, needText(s))}),
+    '<div id="party">' + party(k, s) + '</div>' +
+    '<p style="margin-bottom:14px">Tick what you have. Type a price for what you still need to buy. “Day one” means they need it on the first day.</p>' +
+    '<p class="note">' + SCHOOL_NOTE + 'If it is different from this one, follow the school.</span></p>' +
+    k.cats.map(function(c, ci){
+      return '<section class="cat"><h2>' + ic(CATS[c.name] || "list-checks") + esc(c.name) + '<span id="c' + ci + '">' + catText(c) + '</span></h2><ul>' + c.items.map(function(t){ return vItem(k, t); }).join("") + '</ul>' +
+        (ui.form && ui.form.cat === ci ? itemForm(k, ci) : '<button type="button" class="add" data-a="add" data-ci="' + ci + '" aria-label="Add an item to ' + esc(c.name) + '">' + ic("plus") + 'Add an item</button>') + '</section>'; }).join("") +
+    '<div class="foot stack"><button type="button" class="btn" data-a="go" data-to="/money">' + ic("shopping-basket") + 'See what to buy first</button>' +
+    (ui.form && ui.form.name ? '<form data-f="name" class="form" id="form" autocomplete="off"><div class="part"><label class="lab" for="fn">Child\u2019s name</label><input class="field" id="fn" maxlength="40" value="' + esc(k.name) + '"></div><div class="pair"><button type="button" class="btn two" data-a="cancel">Cancel</button><button class="btn">Save</button></div></form>'
+      : '<button type="button" class="btn two" data-a="rename">' + ic("user-pen") + 'Change the name</button>') +
+    '<button type="button" class="btn warn" data-a="dropkid">' + ic("trash-2") + 'Remove this list</button></div>', "home");
+}
+function catText(c){ var h = c.items.filter(function(t){ return t.h; }).length; return c.items.length ? h + " of " + c.items.length : ""; }
+
+function vMoney(){
+  return page(top({title:"Money"}),
+    '<label class="lab" for="bud">How much money do you have for school things?</label><div class="money xl" id="budBox"><span aria-hidden="true">K</span><input id="bud" type="text" inputmode="decimal" enterkeyhint="done" maxlength="20" autocomplete="off" value="' + esc(state.budget) + '" aria-describedby="budE"></div><p class="err" id="budE">' + (price(state.budget).bad || '') + '</p>' + '<div class="more" id="more">' + moreMoney() + '</div>' +
+    '<div id="mny">' + moneyBody() + '</div>', "money");
+}
+function moreMoney(){
+  if (!price(state.budget).ok) return '';
+  return ui.more ? '<form data-f="more" autocomplete="off"><label class="lab" for="mm">How much more did you get?</label><div class="pair"><div class="money"><span aria-hidden="true">K</span><input id="mm" type="text" inputmode="decimal" maxlength="20" aria-describedby="mme"></div><button class="btn">Add</button></div><p class="err" id="mme"></p></form>'
+    : '<button type="button" class="txt" style="padding-left:0" data-a="more-money">I got more money</button>';
+}
+function whose(x){ return state.kids.length > 1 ? ' (' + esc(x.k.name) + ')' : ''; }
+function planCard(c, s){
+  if (!c || (c.kind === "split" && ui.noSplit)) return '';
+  var h = '<section class="plan">';
+  if (c.kind === "split") {
+    h += '<h2>Make your money go further</h2><p>You can\u2019t pay for every Day one item in full. ' + (c.big.length === 1 ? 'You could pay for one big thing in parts:' : 'You could pay for the big things in parts:') + '</p><ul>' +
+      c.big.map(function(x){ return '<li><b>' + esc(x.t.n) + whose(x) + '</b>' + (x.now ? 'Pay ' + K(x.now) + ' now, ' + K(x.due - x.now) + ' later' : 'Leave ' + K(x.due) + ' for later') + '</li>'; }).join("") +
+      '</ul>' + (c.others ? '<p>That leaves <b>' + K(c.rest) + '</b> for your ' + (c.others === 1 ? 'other Day one item' : c.others + ' other Day one items') + '.</p>' : '') +
+      (s.day ? '<p>' + plural(s.day, "Day one item has", "Day one items have") + ' no price yet. If you must buy them too, pay less now.</p>' : '') +
+      '<p><b>Ask the school or shop first</b> if you can pay in parts.</p><button type="button" class="btn" data-a="use">Use this plan and show what to buy</button><button type="button" class="btn two" data-a="nosplit">No, pay in full first</button><p class="hint">You can change any amount in the list below.</p>';
+  } else if (c.kind === "cut") {
+    h += '<h2>Choose what can wait</h2><p>Your Day one items cost ' + K(c.short) + ' more than you have. Tap <b>Change</b> next to anything in the list. You can pay a small part now, or leave it for later. The money moves to the next things.</p>';
+  } else {
+    h += '<h2>You have ' + K(c.free) + ' free</h2><p>Your Day one items are covered. You could put ' + K(c.amt) + ' towards <b>' + esc(c.x.t.n) + '</b>' + whose(c.x) + '.</p><button type="button" class="btn two" data-a="put">Add ' + K(c.amt) + ' to it</button>';
+  }
+  return h + '</section>';
+}
+function payForm(x){
+  var t = x.t, d = x.due, v = t.nw === null ? "auto" : t.nw === 0 ? "later" : t.nw >= d ? "all" : "part";
+  function o(id, text){ return '<label' + (v === id ? ' class="on"' : '') + '><input type="radio" name="pw" value="' + id + '"' + (v === id ? ' checked' : '') + '>' + text + '</label>'; }
+  return '<li class="form" id="form"><form data-f="pay" data-k="' + x.k.id + '" data-i="' + t.id + '" autocomplete="off"><h3 style="font-size:21px;margin-bottom:12px">' + esc(t.n) + whose(x) + '</h3>' +
+    '<div class="part" role="radiogroup" aria-labelledby="pwl"><div class="lab" id="pwl">How much do you want to pay now?</div><div class="pick col">' + o("all", 'All of it, ' + K(d)) + o("part", 'Only a part') +
+    '<div id="pwb"' + (v === "part" ? '' : ' hidden') + '><div class="money"><span aria-hidden="true">K</span><input id="pa" type="text" inputmode="decimal" maxlength="20" aria-label="Amount to pay now" aria-describedby="pae" value="' + (v === "part" ? num(t.nw) : '') + '"></div><p class="err" id="pae"></p></div>' +
+    o("later", 'Nothing now, leave it for later') + o("auto", 'Let the app decide') + '</div></div>' +
+    '<div class="part"><label class="lab" for="pp">Have you already paid some of it?</label><div class="money"><span aria-hidden="true">K</span><input id="pp" type="text" inputmode="decimal" maxlength="20" placeholder="Paid so far" aria-describedby="ppe" value="' + (t.pd ? num(t.pd) : '') + '"></div><p class="err" id="ppe"></p></div>' +
+    '<div class="pair"><button type="button" class="btn two" data-a="payx">Cancel</button><button class="btn">Save</button></div></form></li>';
+}
+function buyRow(x){
+  var many = state.kids.length > 1, h, lines = many ? '<small>For ' + esc(x.k.name) + '</small>' : '', rest = x.due - x.amt;
+  if (x.t.pd && x.p.ok) lines += '<small class="owe">' + partText(x.t) + '</small>';
+  if (x.st === "yes") lines += '<small class="yes">Your money covers this</small>';
+  else if (x.st === "part") lines += '<small class="yes">Pay ' + K(x.amt) + ' now</small><small>' + K(rest) + ' later</small>';
+  else if (x.st === "later") lines += '<small>Left for later</small>';
+  else if (x.st === "no") lines += '<small>' + (x.mine ? 'Not enough money for ' + K(x.amt) + ' now' : 'Not enough money yet') + '</small>';
+  else if (x.st === "wait") lines += '<small>Wait. Get the things above first</small>';
+  h = '<li class="buy"><label class="tick sq"><input type="checkbox" data-c="got" data-k="' + x.k.id + '" data-i="' + x.t.id + '" aria-label="' + (x.t.pd || x.st === "part" ? 'Fully paid: ' : 'I have it: ') + esc(x.t.n) + ', ' + esc(x.k.name) + '"></label><span class="what"><b>' + esc(x.t.n) + '</b>' + lines + '</span>';
+  h += x.p.ok ? '<span class="side"><b>' + K(x.p.v) + '</b><button type="button" class="txt" data-a="pay" data-i="' + x.t.id + '" aria-label="Change how you pay for ' + esc(x.t.n) + '">Change</button></span>'
+    : '<button type="button" class="txt" data-a="jump" data-k="' + x.k.id + '" data-i="' + x.t.id + '" aria-label="Add a price for ' + esc(x.t.n) + '">Add price</button>';
+  if (x.st === "part") h += '<button type="button" class="mini" data-a="paid" data-k="' + x.k.id + '" data-i="' + x.t.id + '">I have paid the ' + K(x.amt) + '</button>';
+  return h + '</li>';
+}
+function moneyBody(){
+  var s = sum(state.kids), b = price(state.budget), left = b.ok ? b.v - s.spent : 0, gap = left - s.need, pl = plan(), h = "";
+  if (s.all) h += '<div class="verdict v-ok"><p class="big">' + ic("circle-check") + '<span>You have everything on your lists.</span></p></div>';
+  else if (!b.ok) h += '<div class="verdict v-ask"><p class="big">' + (s.need ? 'You still need ' + K(s.need) : 'Add prices to see your total') + '</p><p>' + (s.need ? 'Type your money above to see if it is enough.' : 'Open a list and type what each thing costs near you.') + '</p></div>';
+  else if (gap < 0) h += '<div class="verdict v-short"><p class="big">' + ic("triangle-alert") + '<span>You are short by ' + K(-gap) + '</span></p><p>' + (pl.dayOk ? '<b>But your Day one items ' + (s.day ? 'with a price ' : '') + 'are covered.</b> The rest can come later.' : 'Start with the Day one items. The list below shows what your money can cover.') + '</p></div>';
+  else if (!s.need) h += '<div class="verdict v-ask"><p class="big">Add prices to see if your money is enough</p><p>Open a list and type what each thing costs near you.</p></div>';
+  else h += '<div class="verdict v-ok"><p class="big">' + ic("circle-check") + '<span>' + (s.blank ? 'Your money is enough so far' : 'Your money is enough') + '</span></p><p>' + (gap ? K(gap) + ' will be left over.' : 'Nothing will be left over.') + '</p></div>';
+  h += planCard(pl.card, s);
+
+  h += '<table class="sums">' + (b.ok ? '<tr><td>Your money</td><td>' + K(b.v) + '</td></tr>' : '') +
+    (s.spent ? '<tr><td>Already paid<small>Ticked items with a price, and parts you paid</small></td><td>' + (b.ok ? '\u2212' : '') + K(s.spent) + '</td></tr>' + (b.ok ? '<tr><td>Money left</td><td>' + K(left) + '</td></tr>' : '') : '') +
+    '<tr class="tot"><td>Total still needed</td><td>' + K(s.need) + '</td></tr></table>' + (s.all ? '' : blankLine(s));
+
+  if (state.kids.length > 1) h += '<h2 class="sec">Each child</h2><table class="sums">' + state.kids.map(function(k){ var c = sum([k]); return '<tr><td>' + esc(k.name) + (c.blank ? '<small>' + plural(c.blank, "item", "items") + ' with no price</small>' : '') + '</td><td>' + K(c.need) + '</td></tr>'; }).join("") + '<tr class="tot"><td>All children</td><td>' + K(s.need) + '</td></tr></table>';
+
+  var a = pl.rows, show = ui.all ? a.length : 8, last = "";
+  if (a.length) {
+    h += '<h2 class="sec" id="buyH" tabindex="-1" style="scroll-margin-top:12px">What to buy first</h2><p class="hint" style="margin-top:0">Start at the top. Tick a thing when you have it and it is fully paid.</p><ul>';
+    a.forEach(function(x, i){
+      /* Things with a part to pay, or left for later, always show. */
+      if (i >= show && x.st !== "part" && x.st !== "later" && x.t.id !== ui.pay) return;
+      var g = x.st === "later" ? "later" : x.t.t;
+      if (g !== last) { h += '<li><span class="tag grp ' + (g === "later" ? 'g3' : 'g' + g) + '">' + (g === "later" ? 'Left for later' : TAGS[g]) + '</span></li>'; last = g; }
+      h += x.t.id === ui.pay && x.p.ok ? payForm(x) : buyRow(x);
+    });
+    h += '</ul>' + (a.length > 8 ? '<button type="button" class="btn two" style="margin-top:16px" data-a="more">' + (ui.all ? 'Show fewer' : 'Show all ' + a.length + ' items') + '</button>' : '');
+    if (a.some(function(x){ return x.mine; })) h += '<button type="button" class="btn two" style="margin-top:12px" data-a="unplan">Clear my choices</button>';
+  }
+  return h;
+}
+
+function radios(name, list, on){ return '<div class="pick">' + list.map(function(o){ return '<label' + (String(o[0]) === String(on) ? ' class="on"' : '') + '><input type="radio" name="' + name + '" value="' + o[0] + '"' + (String(o[0]) === String(on) ? ' checked' : '') + '>' + esc(o[1]) + '</label>'; }).join("") + '</div>'; }
+function vShare(){
+  if (ui.who !== "all" && !kidById(ui.who)) ui.who = "all";
+  var web = /^https?:$/.test(location.protocol);
+  return page(top({title:"Share your list"}),
+    '<div class="stack">' + (state.kids.length > 1 ? '<div role="radiogroup" aria-label="Which child"><div class="lab">Whose list?</div>' + radios("who", [["all","All children"]].concat(state.kids.map(function(k){ return [k.id, k.name]; })), ui.who) + '</div>' : '') +
+    '<div role="radiogroup" aria-label="Which items"><div class="lab">Which items?</div>' + radios("what", [["day","Day one only"],["need","All still needed"]], ui.what) + '</div>' +
+    (price(state.budget).ok ? '<div class="pick"><label' + (ui.budget ? ' class="on"' : '') + '><input type="checkbox" name="budget"' + (ui.budget ? ' checked' : '') + '>Show my money and what I am short</label></div>' : '') +
+    '<a class="btn" id="wa" target="_blank" rel="noopener" href="#">' + ic("message-circle") + 'Share on WhatsApp</a>' +
+    '<button type="button" class="btn two" data-a="copy">' + ic("copy") + 'Copy the message</button><p class="hint" id="copied" role="status"></p>' +
+    '<div><label class="lab" for="msg">Your message</label><textarea class="field" id="msg" readonly></textarea><p class="hint" id="long"></p></div></div>' +
+    (web ? '<h2 class="sec">Paper lists</h2><p style="margin-bottom:12px">A PDF with empty lists for all five levels, ready to print.</p><a class="btn two" href="' + PDF_FILE + '" target="_blank" rel="noopener">' + ic("printer") + 'Open the PDF (26 KB)</a>' : ''), "share");
+}
+function message(){
+  var kids = ui.who === "all" ? state.kids : [kidById(ui.who)], L = ["*School Ready list*"];
+  kids.forEach(function(k){
+    var s = sum([k]);
+    L.push("", "*" + k.name + "* (" + levelOf(k.level).name + ")", s.have + " of " + s.total + " ready");
+    var any = false;
+    [1,2,3].forEach(function(g){
+      if (g > 1 && ui.what === "day") return;
+      var a = []; each(k, function(t){ if (!t.h && t.t === g) { var p = price(t.p); a.push("- " + t.n + (p.ok ? ": " + K(p.v) : "") + (t.pd ? " (paid " + K(t.pd) + (p.ok ? ", still to pay " + K(due(t)) : "") + ")" : "")); } });
+      if (a.length) { any = true; L.push(TAGS[g] + ", still to get:"); L = L.concat(a); }
+    });
+    if (!any && !s.all && s.total) L.push("All Day one items are ready.");
+    if (s.all) L.push("Everything is ready!");
+    if (s.need) L.push("Total still needed" + (ui.what === "day" ? " (all items)" : "") + ": " + K(s.need));
+    if (s.need && s.blank) L.push("(" + plural(s.blank, "item has", "items have") + " no price yet)");
+  });
+  var t = sum(state.kids), b = price(state.budget);
+  if (ui.who === "all" && kids.length > 1 && t.need) L.push("", "*All children, still needed: " + K(t.need) + "*");
+  if (ui.budget && b.ok) {
+    var left = b.v - t.spent, gap = left - t.need, who = kids.length < state.kids.length ? " (all children)" : "";
+    L.push("", "Money left: " + K(left), gap < 0 ? "Short by" + who + ": " + K(-gap) : "Enough" + (t.blank ? " so far" : "") + who);
+  }
+  L.push("", "The school's own list comes first.");
+  if (/^https?:$/.test(location.protocol)) L.push("Make your own list: " + location.href.split(/[?#]/)[0].replace(/index\.html$/, ""));
+  return L.join("\n");
+}
+function fillShare(){
+  var m = message(), u = "https://wa.me/?text=" + encodeURIComponent(m);
+  $("msg").value = m; $("wa").href = u;
+  $("long").textContent = u.length > 6000 ? "This is a long message. If WhatsApp does not open, use the Copy button." : "";
+}
+function copyMsg(){
+  var box = $("msg"), done = function(){ $("copied").textContent = "Copied. Open WhatsApp, press and hold in the message box, then tap Paste."; },
+    old = function(){
+      var ok = false; box.focus(); box.select(); try { box.setSelectionRange(0, box.value.length); ok = document.execCommand("copy"); } catch(e){}
+      if (ok) done(); else $("copied").textContent = "Copying did not work. Press and hold the message below, then tap Copy.";
+    };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(box.value).then(done, old); } catch(e){}
+  old();
+}
+
+/* ---------- Moving between screens. The phone's Back button works too ---------- */
+function show(keep){
+  var r = route.split("/"), k, l, y = window.pageYOffset;
+  if (!state.kids.length && r[1] !== "new") route = "/add";
+  r = route.split("/");
+  if (r[1] === "new" && (l = levelOf(r[2]))) app.innerHTML = vNew(l);
+  else if (r[1] === "child" && (k = kidById(r[2]))) app.innerHTML = vChild(k);
+  else if (r[1] === "money") { app.innerHTML = vMoney(); drawn = moneyBody(); moreDrawn = moreMoney(); }
+  else if (r[1] === "share") { app.innerHTML = vShare(); fillShare(); }
+  else if (r[1] === "add") app.innerHTML = vStart();
+  else { route = "/home"; app.innerHTML = vHome(); }
+  document.title = ($("h") ? $("h").textContent + " | " : "") + "School Ready";
+  if (keep) window.scrollTo(0, y);
+  else { window.scrollTo(0, 0); if ($("h")) $("h").focus({preventScroll:true}); }
+}
+function go(to, replace){
+  ui.form = null; ui.all = false; ui.pay = 0; ui.more = false; hideToast(); route = to;
+  try { history[replace ? "replaceState" : "pushState"](null, "", "#" + to); } catch(e){}
+  show();
+}
+function fromUrl(){ var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch(e){} return h || "/home"; }
+window.addEventListener("popstate", function(){ var h = fromUrl(); if (h === route) return; ui.form = null; hideToast(); if (dlg.open && dlg.close) dlg.close(); route = h; show(); });
+
+function here(){ return kidById(route.split("/")[2]); }
+/* Update the numbers without redrawing the list, so the page never jumps. */
+function refresh(k){
+  var s = sum([k]);
+  $("bL").textContent = s.have + " of " + s.total + " ready"; $("bR").textContent = needText(s);
+  $("bP").setAttribute("aria-valuenow", s.pct); $("bP").firstChild.style.width = s.pct + "%";
+  k.cats.forEach(function(c, ci){ $("c" + ci).textContent = catText(c); });
+  var pa = $("party"); if (!!pa.innerHTML !== s.all) pa.innerHTML = party(k, s);
+  return s;
+}
+function openForm(f){ hideToast(); ui.form = f; show(true); var x = $("fn"); if (x) { x.focus(); $("form").scrollIntoView({block:"nearest"}); } }
+function closeForm(sel){ ui.form = null; show(true); var x = sel && document.querySelector(sel); if (x) x.focus({preventScroll:true}); }
+
+function drawMoney(){ $("mny").innerHTML = drawn = moneyBody(); }
+/* Redraw only if something changed. Otherwise a tap that also closes the keyboard would lose its button. */
+function syncMoney(){ var h = moneyBody(), m = ui.more ? "" : moreMoney(); if (h !== drawn) drawMoney(); if (!ui.more && m !== moreDrawn) $("more").innerHTML = moreDrawn = m; }
+var drawn = "", moreDrawn = "";
+function redrawMoney(){ if (route === "/money") drawMoney(); }
+function focusPay(i){ var x = document.querySelector('[data-a=pay][data-i="' + i + '"]'); if (x) x.focus({preventScroll:true}); }
+
+/* ---------- What happens when you tap ---------- */
+var ACT = {
+  go:function(b){ go(b.getAttribute("data-to")); },
+  edit:function(b){ openForm({item:+b.getAttribute("data-i")}); },
+  add:function(b){ openForm({cat:+b.getAttribute("data-ci")}); },
+  rename:function(){ openForm({name:true}); },
+  cancel:function(){ var f = ui.form || {}; closeForm(f.item ? '[data-a=edit][data-i="' + f.item + '"]' : f.name ? '[data-a=rename]' : '[data-a=add][data-ci="' + f.cat + '"]'); },
+  drop:function(b){
+    var k = here(), f = find(k, b.getAttribute("data-i")); if (!f) return;
+    f.c.items.splice(f.i, 1); save(); closeForm();
+    toast("Removed: " + f.t.n, "Undo", function(){ f.c.items.splice(f.i, 0, f.t); save(); if (here() === k) closeForm('[data-a=edit][data-i="' + f.t.id + '"]'); });
+  },
+  dropkid:function(){
+    var k = here();
+    ask("Remove " + k.name + "\u2019s list?", "All ticks and prices on this list will be deleted. You can\u2019t undo this.", "Yes, remove it", "No, keep it", function(){
+      state.kids = state.kids.filter(function(x){ return x !== k; }); if (!state.kids.length) state.budget = ""; save(); go(state.kids.length ? "/home" : "/add", true); toast("List removed"); });
+  },
+  reset:function(){
+    var n = state.kids.length;
+    ask("Delete everything?", "This deletes " + (n === 1 ? "your list" : "your " + n + " lists") + ", your prices and your budget. You can\u2019t undo this.", "Yes, delete everything", "No, keep my lists", function(){
+      var th = state.theme; state = fresh(); state.theme = th; ui.who = "all"; ui.what = "day"; ui.budget = false; ui.noSplit = false; save(); go("/add", true); toast("Everything is deleted"); });
+  },
+  theme:function(){ state.theme = isDark() ? "light" : "dark"; applyTheme(); save(); show(true); var x = document.querySelector("[data-a=theme]"); if (x) x.focus({preventScroll:true}); },
+  more:function(){ ui.all = !ui.all; $("mny").innerHTML = moneyBody(); },
+  jump:function(b){ var i = b.getAttribute("data-i"); go("/child/" + b.getAttribute("data-k")); var x = document.querySelector('[data-p="' + i + '"]'); if (x) { $("i" + i).scrollIntoView(); x.focus({preventScroll:true}); } },
+  copy:copyMsg,
+  "more-money":function(){ ui.more = true; moreDrawn = ""; $("more").innerHTML = moreMoney(); $("mm").focus(); },
+  pay:function(b){ ui.pay = +b.getAttribute("data-i"); drawMoney(); $("form").scrollIntoView({block:"nearest"}); var x = $("form").querySelector("input:checked"); if (x) x.focus({preventScroll:true}); },
+  payx:function(){ var i = ui.pay; ui.pay = 0; drawMoney(); focusPay(i); },
+  use:function(){
+    var c = plan().card; if (!c || c.kind !== "split") return;
+    var old = c.big.map(function(x){ return [x.t, x.t.nw]; });
+    c.big.forEach(function(x){ x.t.nw = x.now; }); save(); drawMoney(); $("buyH").scrollIntoView(); $("buyH").focus({preventScroll:true});
+    toast("Your plan is ready", "Undo", function(){ old.forEach(function(o){ o[0].nw = o[1]; }); save(); redrawMoney(); });
+  },
+  nosplit:function(){ ui.noSplit = true; drawMoney(); },
+  put:function(){ var c = plan().card; if (!c || c.kind !== "free") return; c.x.t.nw += c.amt; save(); drawMoney(); toast("Added " + K(c.amt) + " to " + c.x.t.n); },
+  unplan:function(){ state.kids.forEach(function(k){ each(k, function(t){ t.nw = null; }); }); ui.noSplit = false; save(); drawMoney(); window.scrollTo(0, 0); toast("Your choices are cleared"); },
+  paid:function(b){
+    var t = find(kidById(b.getAttribute("data-k")), b.getAttribute("data-i")).t, o = {pd:t.pd, nw:t.nw, h:t.h}, v = Math.min(t.nw, due(t));
+    t.pd += v; t.nw = 0; if (!due(t)) t.h = true; save(); drawMoney();
+    toast("Saved: you paid " + K(v), "Undo", function(){ t.pd = o.pd; t.nw = o.nw; t.h = o.h; save(); redrawMoney(); });
+  }
+};
+app.addEventListener("click", function(e){ var b = e.target.closest("[data-a]"); if (b && ACT[b.getAttribute("data-a")]) ACT[b.getAttribute("data-a")](b); });
+
+app.addEventListener("change", function(e){
+  var x = e.target, k, f;
+  if (x.getAttribute("data-c") === "tick") {
+    k = here(); f = find(k, x.getAttribute("data-i")); f.t.h = x.checked; save();
+    x.parentNode.classList.toggle("on", x.checked); $("i" + f.t.id).classList.toggle("done", x.checked); $("q" + f.t.id).textContent = partText(f.t);
+    if (refresh(k).all) toast(k.name + " is ready for school!");
+  } else if (x.getAttribute("data-c") === "got") {
+    f = find(kidById(x.getAttribute("data-k")), x.getAttribute("data-i")); f.t.h = true; save();
+    var redraw = function(){ if (route === "/money") $("mny").innerHTML = moneyBody(); };
+    setTimeout(redraw, 350);
+    toast("You have it: " + f.t.n, "Undo", function(){ f.t.h = false; save(); redraw(); });
+  } else if (x.getAttribute("data-p")) {
+    f = find(here(), x.getAttribute("data-p")); tidy(x, $("e" + f.t.id), function(v){ f.t.p = v; }); $("q" + f.t.id).textContent = partText(f.t); save(); refresh(here());
+  } else if (x.id === "bud") { tidy(x, $("budE"), function(v){ state.budget = v; }); save(); syncMoney(); }
+  else if (x.name === "tag" || x.name === "pw" || x.name === "who" || x.name === "what") {
+    [].forEach.call(x.closest(".pick").querySelectorAll("label"), function(l){ l.classList.toggle("on", l.contains(x)); });
+    if (x.name === "pw") { $("pwb").hidden = x.value !== "part"; if (x.value === "part") $("pa").focus(); }
+    else if (x.name !== "tag") { ui[x.name] = x.value; $("copied").textContent = ""; fillShare(); }
+  } else if (x.name === "budget") { ui.budget = x.checked; x.parentNode.classList.toggle("on", x.checked); $("copied").textContent = ""; fillShare(); }
+});
+/* When you leave a price box: tidy a good number, explain a strange one. */
+function tidy(x, err, set){
+  var p = price(x.value), v = p.ok ? num(p.v) : x.value.trim();
+  x.value = v; set(v); err.textContent = p.bad || "";
+  x.parentNode.classList.toggle("bad", !!p.bad);
+  if (p.bad) x.setAttribute("aria-invalid", "true"); else x.removeAttribute("aria-invalid");
+}
+app.addEventListener("input", function(e){
+  var x = e.target;
+  if (x.getAttribute("data-p")) { find(here(), x.getAttribute("data-p")).t.p = x.value; save(); refresh(here()); }
+  else if (x.id === "fn" && $("fe")) $("fe").textContent = "";
+  else if (x.id === "fp") $("fpe").textContent = "";
+  else if (x.id === "pa" || x.id === "pp" || x.id === "mm") $(x.id + "e").textContent = "";
+  else if (x.id === "bud") { ui.pay = 0; state.budget = x.value; save(); syncMoney(); }
+});
+app.addEventListener("keydown", function(e){
+  if (e.key !== "Enter") return;
+  var x = e.target;
+  if (x.getAttribute("data-p")) { e.preventDefault(); var a = [].slice.call(document.querySelectorAll("[data-p]")), n = a[a.indexOf(x) + 1]; if (n) n.focus(); else x.blur(); }
+  else if (x.id === "bud") x.blur();
+});
+app.addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target, kind = f.getAttribute("data-f"), k;
+  if (kind === "new") {
+    var l = levelOf(f.getAttribute("data-l")), nm = $("nm").value.trim(), c = state.kids.length + 1;
+    if (!nm) { nm = "Child " + c; while (state.kids.some(function(o){ return o.name === nm; })) nm = "Child " + (++c); }
+    k = {id:state.next++, name:nm, level:l.id, cats:l.cats.map(function(c){ return {name:c[0], items:c[1].map(function(s){ var p = s.split("|"); return {id:state.next++, n:p[0], t:+p[1], p:"", h:false, pd:0, nw:null}; })}; })};
+    state.kids.push(k); save(); go("/child/" + k.id, true);
+  } else if (kind === "name") { k = here(); k.name = $("fn").value.trim() || k.name; save(); closeForm("[data-a=rename]"); }
+  else if (kind === "more") {
+    var m = price($("mm").value), bb = price(state.budget);
+    if (!m.ok || !m.v) { $("mme").textContent = m.bad || "Type how much you got"; $("mm").focus(); return; }
+    if (bb.v + m.v > MAX) { $("mme").textContent = "That number is too big"; return; }
+    state.budget = num(bb.v + m.v); save(); ui.more = false; show(true); toast("Added " + K(m.v) + ". You now have " + K(bb.v + m.v));
+  } else if (kind === "pay") {
+    var pt = find(kidById(f.getAttribute("data-k")), f.getAttribute("data-i")).t, full = price(pt.p).v, pp = price($("pp").value), pa = price($("pa").value), w = f.querySelector("[name=pw]:checked").value;
+    if (pp.bad || (pp.ok && pp.v > full)) { $("ppe").textContent = pp.bad || "That is more than the price, " + K(full); $("pp").focus(); return; }
+    if (w === "part" && (!pa.ok || !pa.v)) { $("pae").textContent = pa.bad || "Type how much you want to pay now"; $("pa").focus(); return; }
+    pt.pd = pp.ok ? pp.v : 0;
+    pt.nw = w === "auto" ? null : w === "later" ? 0 : w === "all" ? full : Math.min(pa.v, full);
+    if (full > 0 && pt.pd === full) pt.h = true;
+    save(); ui.pay = 0; drawMoney(); focusPay(pt.id); toast(pt.h ? "Fully paid: " + pt.n : "Saved");
+  }
+  else if (kind === "item") {
+    var n = $("fn").value.trim(), t = +f.querySelector("[name=tag]:checked").value, id = f.getAttribute("data-i"); k = here();
+    if (!n) { $("fe").textContent = "Type a name for this item"; $("fn").focus(); return; }
+    if (id) { var it = find(k, id).t; it.n = n; it.t = t; save(); closeForm('[data-a=edit][data-i="' + id + '"]'); return; }
+    var p = price($("fp").value);
+    if (p.bad) { $("fpe").textContent = p.bad; $("fp").focus(); return; }
+    var ci = +f.getAttribute("data-ci"); k.cats[ci].items.push({id:state.next++, n:n, t:t, p:p.ok ? num(p.v) : "", h:false, pd:0, nw:null}); save();
+    closeForm('[data-a=add][data-ci="' + ci + '"]'); toast("Added: " + n);
+  }
+});
+/* Same app open in two tabs: show the newest lists. */
+window.addEventListener("storage", function(e){ if (e.key !== KEY && e.key !== null) return; state = load(); ui.form = null; applyTheme(); show(true); });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ if (!state.theme) { applyTheme(); if (!ui.form) show(true); } }); } catch(e){}
+
+state = load(); save(); applyTheme(); route = fromUrl(); show();
+})();
+</script>
+</body>
+</html>
